@@ -124,15 +124,12 @@ hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "a
 ---- MAPPINGS ----
 ------------------
 
-local mod = "SUPER"
-local secondaryMod = "SUPER + SHIFT"
-local tertiaryMod = "SUPER + CTRL"
+local mod = "Super"
+local secondaryMod = "Super + Shift"
+local tertiaryMod = "Super + Control"
 
 -- stylua: ignore start
--- hl.bind(mod .. " + T",            hl.dsp.global("meshell:test"))
--- hl.bind(mod .. " + S",            hl.dsp.global("meshell:bar"))
-hl.bind(mod .. " + P",            hl.dsp.global("meshell:powerMenu"))
--- hl.bind(mod .. " + C",            hl.dsp.global("meshell:pickHexColorCopy"))
+hl.bind(mod .. " + P",            hl.dsp.global("meshell:power"))
 
 -- General
 hl.bind(mod .. " + Return",       hl.dsp.exec_cmd("runapp " .. terminal))
@@ -262,13 +259,27 @@ if hl.plugin.hyprglass then
 
   hg.config({
     default_theme = "dark",
-    default_preset = "glass",
-    layers = { enabled = 1 },
+    default_preset = "myglass",
+    layers = { enabled = true },
+    subsurfaces = { enabled = true },
   })
 
-  hg.preset("glass", {
+  hg.preset("myglass", {
+    inherits = "glass",
+
     blur_strength = 3,
     blur_iterations = 4,
     noise_strength = 0.12,
   })
+
+  hg.preset("bar_glass", {
+    inherits = "glass",
+
+    blur_strength = 2,
+    blur_iterations = 3,
+
+    edge_thickness = 0.001, -- 0.005
+  })
+
+  hg.layer("meshell-bar", { preset = "bar_glass" })
 end
