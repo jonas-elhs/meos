@@ -19,14 +19,11 @@ local layout = {
   border = {
     width = 2,
     radius = {
-      size = 10,
+      size = 20,
       inner = 7,
     },
   },
-  gap = {
-    size = 20,
-    inner = 10,
-  },
+  gap = 20,
   -- css: filter: blur(calc(size * sqrt(passes) * 0.85px)),
   blur = {
     size = 3,
@@ -53,8 +50,8 @@ hl.config({
     layout = "master",
     resize_on_border = true,
 
-    gaps_in = layout.gap.size / 2,
-    gaps_out = layout.gap.size,
+    gaps_in = layout.gap / 2,
+    gaps_out = layout.gap,
     border_size = layout.border.width,
 
     col = {
@@ -64,10 +61,12 @@ hl.config({
   },
 
   decoration = {
-    rounding = layout.border.radius.size,
+    rounding = math.floor(layout.border.radius.size / 1.5),
+    rounding_power = 4,
 
     shadow = {
-      range = 15,
+      range = 30,
+      render_power = 4,
       color = colors.background_dark,
     },
   },
@@ -125,7 +124,8 @@ local secondaryMod = "Super + Shift"
 local tertiaryMod = "Super + Control"
 
 -- stylua: ignore start
-hl.bind(mod .. " + P",            hl.dsp.global("meshell:power"))
+hl.bind(mod .. " + P",            hl.dsp.global("meshell:powerMenu"))
+hl.bind(tertiaryMod .. " + L",    hl.dsp.global("meshell:lock"))
 
 -- General
 hl.bind(mod .. " + Return",       hl.dsp.exec_cmd("runapp ghostty"))
@@ -158,8 +158,11 @@ hl.bind(secondaryMod .. " + K",   hl.dsp.window.move({ direction = "u" }))
 hl.bind(secondaryMod .. " + L",   hl.dsp.window.move({ direction = "r" }))
 
 -- Workspaces
-hl.bind(mod .. " + mouse_up",     hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mod .. " + mouse_down",   hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mod .. " + mouse_up",     hl.dsp.focus({ workspace = "e-1" }))
+
+hl.bind(tertiaryMod .. " + J",     hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(tertiaryMod .. " + K",   hl.dsp.focus({ workspace = "e-1" }))
 
 for i = 1, 10 do
   local key = i % 10
@@ -256,7 +259,10 @@ if hl.plugin.hyprglass then
   hg.config({
     default_theme = "dark",
     default_preset = "myglass",
-    layers = { enabled = true },
+    layers = {
+      enabled = true,
+      popups = { enabled = true },
+    },
     subsurfaces = { enabled = true },
   })
 
@@ -277,5 +283,5 @@ if hl.plugin.hyprglass then
     edge_thickness = 0.001, -- 0.005
   })
 
-  hg.layer("meshell-bar", { preset = "bar_glass" })
+  hg.layer("meshell-bar", { preset = "bar_glass", mask_mode = "contour" })
 end
