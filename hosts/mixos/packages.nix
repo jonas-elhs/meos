@@ -4,6 +4,7 @@
   ...
 }: {
   programs._1password-gui.enable = true;
+  services.nordvpn.enable = true;
 
   environment.systemPackages = with pkgs; [
     swift

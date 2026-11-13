@@ -1,7 +1,7 @@
 {config, ...}: {
   users.users.${config.preferences.username} = {
     isNormalUser = true;
-    extraGroups = ["wheel" "input"];
+    extraGroups = ["wheel" "input" "nordvpn"];
     initialPassword = config.preferences.username;
   };
 }
