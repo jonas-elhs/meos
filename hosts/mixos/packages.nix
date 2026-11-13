@@ -57,7 +57,7 @@
 
     tree
 
-    kdePackages.dolphin
+    nautilus
 
     (python3.withPackages (python-pkgs: [
       python-pkgs.psutil

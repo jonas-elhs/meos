@@ -34,12 +34,6 @@ local layout = {
   },
 }
 
--- Programs
-local terminal = "ghostty"
-local fileManager = "dolphin"
-local appLauncher = "fuzzel --launch-prefix=runapp"
-local browser = "firefox"
-
 -------------------
 ---- AUTOSTART ----
 -------------------
@@ -132,10 +126,10 @@ local tertiaryMod = "Super + Control"
 hl.bind(mod .. " + P",            hl.dsp.global("meshell:power"))
 
 -- General
-hl.bind(mod .. " + Return",       hl.dsp.exec_cmd("runapp " .. terminal))
-hl.bind(mod .. " + B",            hl.dsp.exec_cmd("runapp " .. browser))
-hl.bind(mod .. " + R",            hl.dsp.exec_cmd("runapp " .. appLauncher))
-hl.bind(mod .. " + E",            hl.dsp.exec_cmd("runapp " .. fileManager))
+hl.bind(mod .. " + Return",       hl.dsp.exec_cmd("runapp ghostty"))
+hl.bind(mod .. " + B",            hl.dsp.exec_cmd("runapp firefox"))
+hl.bind(mod .. " + R",            hl.dsp.exec_cmd("runapp fuzzel --launch-prefix=runapp"))
+hl.bind(mod .. " + E",            hl.dsp.exec_cmd("runapp nautilus"))
 hl.bind(mod .. " + ALT + V",      hl.dsp.exec_cmd("runapp cursor-clip"))
 
 hl.bind(mod .. " + Q",            hl.dsp.window.close())
