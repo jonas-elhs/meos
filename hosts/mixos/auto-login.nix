@@ -1,16 +1,11 @@
-{
-  lib,
-  pkgs,
-  config,
-  ...
-}: {
+{config, ...}: {
   services.greetd = {
     enable = true;
     restart = true;
     settings = rec {
       initial_session = {
         user = config.preferences.username;
-        command = "${lib.getExe pkgs.uwsm} start hyprland.desktop";
+        command = "uwsm start hyprland.desktop";
       };
       default_session = initial_session;
     };
