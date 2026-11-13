@@ -258,6 +258,31 @@
         "type": "github"
       }
     },
+    "hyprimate": {
+      "inputs": {
+        "hyprland": [
+          "hyprland"
+        ],
+        "nixpkgs": [
+          "hyprimate",
+          "hyprland",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797041015,
+        "narHash": "sha256-ucWgdY8u7csr8EoFW8jC95xmlw9cjZq3FtMsLPraPZE=",
+        "owner": "JustinBacher",
+        "repo": "hyprimate",
+        "rev": "dcb6752133e8a165c230f9afa46b977b58f47930",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JustinBacher",
+        "repo": "hyprimate",
+        "type": "github"
+      }
+    },
     "hyprland": {
       "inputs": {
         "aquamarine": "aquamarine",
@@ -1071,6 +1096,7 @@
         "hypr-dynamic-cursors": "hypr-dynamic-cursors",
         "hyprcapture": "hyprcapture",
         "hyprglass": "hyprglass",
+        "hyprimate": "hyprimate",
         "hyprland": "hyprland",
         "meshell": "meshell",
         "metemplate": "metemplate",

@@ -36,6 +36,7 @@ in {
             install -Dm755 hyprglass.so $out/lib/libhyprglass.so
           '';
         })
+        # inputs.hyprimate.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.hyprcapture.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.hypr-dynamic-cursors.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];

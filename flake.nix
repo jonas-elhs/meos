@@ -38,6 +38,10 @@
       url = "github:hyprnux/hyprglass";
       flake = false;
     };
+    hyprimate = {
+      url = "github:JustinBacher/hyprimate";
+      inputs.hyprland.follows = "hyprland";
+    };
     hyprcapture = {
       url = "github:gfhdhytghd/HyprCapture/hyprland-master";
       inputs.nixpkgs.follows = "nixpkgs";
