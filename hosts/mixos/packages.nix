@@ -7,6 +7,7 @@
   services.nordvpn.enable = true;
 
   environment.systemPackages = with pkgs; [
+    mako
     swift
     swiftpm
     # Replace with https://github.com/NixOS/nixpkgs/pull/548520
