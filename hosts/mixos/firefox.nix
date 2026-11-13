@@ -4,6 +4,7 @@
     policies = {
       DisableTelemetry = true;
       DisablePocket = true;
+      PrivateBrowsingModeAvailability = 1;
 
       ExtensionSettings = {
         # uBlock Origin
