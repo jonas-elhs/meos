@@ -16,14 +16,8 @@ hl.monitor({
 local colors = require("colors")
 
 local layout = {
-  border = {
-    width = 2,
-    radius = {
-      size = 20,
-      inner = 7,
-    },
-  },
   gap = 20,
+  radius = 20,
   -- css: filter: blur(calc(size * sqrt(passes) * 0.85px)),
   blur = {
     size = 3,
@@ -52,7 +46,7 @@ hl.config({
 
     gaps_in = layout.gap / 2,
     gaps_out = layout.gap,
-    border_size = layout.border.width,
+    border_size = 0,
 
     col = {
       active_border = colors.accent,
@@ -61,8 +55,11 @@ hl.config({
   },
 
   decoration = {
-    rounding = math.floor(layout.border.radius.size / 1.5),
+    rounding = math.floor(layout.radius / 1.5),
     rounding_power = 4,
+
+    dim_inactive = true,
+    dim_strength = 0.15,
 
     shadow = {
       range = 30,
@@ -110,8 +107,6 @@ hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.46, bezier = "almostL
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
 
-hl.animation({ leaf = "border", enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.21, bezier = "almostLinear", style = "slidevert" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "slidevert" })
 
@@ -135,7 +130,7 @@ hl.bind(mod .. " + E",            hl.dsp.exec_cmd("runapp nautilus"))
 hl.bind(mod .. " + ALT + V",      hl.dsp.exec_cmd("runapp cursor-clip"))
 
 hl.bind(mod .. " + Q",            hl.dsp.window.close())
-hl.bind(secondaryMod .. " + Q",   hl.dsp.exec_cmd("hyprshutdown"))
+hl.bind(secondaryMod .. " + Q",   hl.dsp.exec_cmd("runapp hyprshutdown"))
 
 hl.bind(mod .. " + M",            hl.dsp.layout("swapwithmaster"))
 
@@ -271,16 +266,19 @@ if hl.plugin.hyprglass then
 
     blur_strength = 3,
     blur_iterations = 4,
-    noise_strength = 0.12,
+    noise_strength = 0.2,
+
+    bevel_size = 8,
+    bevel_tint = 0.5,
+    bevel_strength = 0.5,
+
+    focus_light = 0.4,
   })
 
   hg.preset("bar_glass", {
-    inherits = "glass",
+    inherits = "myglass",
 
-    blur_strength = 2,
-    blur_iterations = 3,
-
-    edge_thickness = 0.001, -- 0.005
+    edge_thickness = 0.028, -- 0.03 - 0.005
   })
 
   hg.layer("meshell-bar", { preset = "bar_glass", mask_mode = "contour" })

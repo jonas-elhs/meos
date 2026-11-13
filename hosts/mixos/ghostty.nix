@@ -13,8 +13,8 @@
       font-family = "Maple Mono NF";
       background-opacity = 0;
 
-      window-padding-x = 8;
-      window-padding-y = 8;
+      window-padding-x = 10;
+      window-padding-y = 10;
       window-padding-balance = true;
 
       adjust-cursor-thickness = "250%";
