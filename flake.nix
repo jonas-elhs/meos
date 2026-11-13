@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
 
     preservation.url = "github:nix-community/preservation";
     disko = {
@@ -16,17 +15,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    firefox-addons = {
-      url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     meshell = {
-      url = "path:/home/jonas/dev/meshell2";
+      url = "github:jonas-elhs/meshell2";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.wrappers.follows = "wrappers";
     };
@@ -45,7 +35,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprglass = {
-      url = "github:hyprnux/hyprglass";
+      url = "path:/home/jonas/dev/hyprglass";
+      # url = "github:hyprnux/hyprglass";
       flake = false;
     };
     hyprcapture = {
@@ -82,7 +73,6 @@
       specialArgs = {
         inherit inputs;
         inherit (inputs.wrappers) wrappers;
-        pkgs-master = inputs.nixpkgs-master.legacyPackages.x86_64-linux;
       };
       modules = lib.flatten [
         (importTree ./hosts/${host})
