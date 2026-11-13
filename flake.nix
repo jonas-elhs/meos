@@ -11,7 +11,8 @@
     };
 
     wrappers = {
-      url = "github:BirdeeHub/nix-wrapper-modules";
+      url = "path:/home/jonas/dev/wrappers-ghostty";
+      # url = "github:BirdeeHub/nix-wrapper-modules";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

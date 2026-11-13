@@ -1144,17 +1144,14 @@
         ]
       },
       "locked": {
-        "lastModified": 1796728926,
-        "narHash": "sha256-0prVQM1fEStnxrBCAERG3LbcqnL9bqAspq660bJvx48=",
-        "owner": "BirdeeHub",
-        "repo": "nix-wrapper-modules",
-        "rev": "04fdf55b4aaadff729e506ad4ead2809afb6ab96",
-        "type": "github"
+        "lastModified": 1796833083,
+        "narHash": "sha256-j4sz6/SLp6Gzbk5z6KfBQGKyjxLaMvz9QAXGOtRcMX0=",
+        "path": "/home/jonas/dev/wrappers-ghostty",
+        "type": "path"
       },
       "original": {
-        "owner": "BirdeeHub",
-        "repo": "nix-wrapper-modules",
-        "type": "github"
+        "path": "/home/jonas/dev/wrappers-ghostty",
+        "type": "path"
       }
     },
     "xdph": {

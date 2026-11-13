@@ -1,8 +1,11 @@
-# TODO: update wrapper to support declaring shaders declaratively
 # TODO: global toggle_quick_terminal
 {
   wrappers.ghostty = {
     enable = true;
+
+    shaders = [
+      ../../dotfiles/ghostty_cursor_warp.glsl
+    ];
 
     settings = {
       theme = "system";
@@ -19,8 +22,6 @@
 
       command = "fish";
       mouse-hide-while-typing = true;
-
-      custom-shader = "~/dev/meos/dotfiles/ghostty_cursor_warp.glsl";
     };
   };
 }
