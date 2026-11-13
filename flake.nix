@@ -16,7 +16,7 @@
     };
 
     meshell = {
-      url = "github:jonas-elhs/meshell2";
+      url = "github:jonas-elhs/meshell";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.wrappers.follows = "wrappers";
     };
@@ -35,8 +35,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprglass = {
-      url = "path:/home/jonas/dev/hyprglass";
-      # url = "github:hyprnux/hyprglass";
+      url = "github:hyprnux/hyprglass";
       flake = false;
     };
     hyprcapture = {

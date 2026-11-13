@@ -37,7 +37,7 @@ in {
           '';
         })
         inputs.hyprcapture.packages.${pkgs.stdenv.hostPlatform.system}.default
-        inputs.hypr-dynamic-cursors.packages.${pkgs.stdenv.hostPlatform.system}.hypr-dynamic-cursors
+        inputs.hypr-dynamic-cursors.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
     };
     portalPackage = hyprlandPackages.xdg-desktop-portal-hyprland;

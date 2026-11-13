@@ -10,7 +10,7 @@
         owner = "subframe7536";
         repo = "maple-font";
         rev = "variable";
-        hash = "sha256-cWLlmLkjrpKUsnMRrgCXVGaZl4eHlbfTuEmsEIk3Tvw=";
+        hash = "sha256-/KFRUVlK5KV+Bw6PbunSm2y1S2FDk5BxkIJ0osh4ACs=";
       };
 
       nativeBuildInputs = with pkgs.python3Packages; [
