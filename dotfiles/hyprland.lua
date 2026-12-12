@@ -17,7 +17,7 @@ local colors = require("colors")
 
 local layout = {
   gap = 20,
-  radius = 20,
+  radius = 30,
   -- css: filter: blur(calc(size * sqrt(passes) * 0.85px)),
   blur = {
     size = 3,
