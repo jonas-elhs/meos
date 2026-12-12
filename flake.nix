@@ -35,7 +35,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprglass = {
-      url = "github:hyprnux/hyprglass";
+      url = "path:/home/jonas/dev/hyprglass";
+      # url = "github:hyprnux/hyprglass";
       flake = false;
     };
     hyprimate = {
@@ -48,7 +49,8 @@
       inputs.hyprland.follows = "hyprland";
     };
     hypr-dynamic-cursors = {
-      url = "github:VirtCode/hypr-dynamic-cursors";
+      url = "path:/home/jonas/dev/hypr-dynamic-cursors";
+      # url = "github:VirtCode/hypr-dynamic-cursors";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.hyprland.follows = "hyprland";
     };
