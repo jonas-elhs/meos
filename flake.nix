@@ -53,6 +53,12 @@
       inputs.hyprland.follows = "hyprland";
     };
 
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "";
+    };
+
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -83,7 +89,6 @@
         inputs.disko.nixosModules.default
         inputs.preservation.nixosModules.default
         inputs.nix-index-database.nixosModules.default
-
         (builtins.attrValues inputs.wrappers.nixosModules)
 
         {
