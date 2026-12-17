@@ -213,6 +213,7 @@ if hl.plugin.hyprcapture ~= nil then
       hyprcapture = {
         window_background = "real",
         allow_quick = true,
+        selection_guides = false,
         record_fps = 60,
         record_codec = "auto",
         record_window_fps_limit = 0,
