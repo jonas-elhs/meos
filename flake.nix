@@ -68,19 +68,15 @@
   };
 
   outputs = inputs: let
-    inherit (inputs) nixpkgs;
-    inherit (nixpkgs) lib;
-    inherit (lib.fileset) toList fileFilter;
+    inherit (inputs.nixpkgs) lib;
 
-    shouldImport = file:
-      !lib.hasPrefix "_" file.name;
     importTree = path:
-      toList (fileFilter shouldImport path);
+      lib.fileset.toList (lib.fileset.fileFilter (file: !lib.hasPrefix "_" file.name) path);
 
     host = "mixos";
     user = "jonas";
   in {
-    nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.${host} = lib.nixosSystem {
       specialArgs = {
         inherit inputs;
         inherit (inputs.wrappers) wrappers;
