@@ -664,6 +664,23 @@
         "type": "github"
       }
     },
+    "maple-font": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797597958,
+        "narHash": "sha256-aaHVDVKTy4UyiIug6iG0sTD1HS+bgS+eiA0UDMgM94Q=",
+        "owner": "subframe7536",
+        "repo": "maple-font",
+        "rev": "9af1cd3e0e1ec83cf602c7774eeb9be21c865c4c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "subframe7536",
+        "ref": "variable",
+        "repo": "maple-font",
+        "type": "github"
+      }
+    },
     "meshell": {
       "inputs": {
         "nixpkgs": [
@@ -1165,6 +1182,7 @@
         "hyprglass": "hyprglass",
         "hyprimate": "hyprimate",
         "hyprland": "hyprland",
+        "maple-font": "maple-font",
         "meshell": "meshell",
         "metemplate": "metemplate",
         "mevim": "mevim",

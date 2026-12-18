@@ -7,15 +7,10 @@
 
   fonts.packages = with pkgs; [
     (pkgs.stdenv.mkDerivation {
-      pname = "MapleMono-NF-unhinted";
-      version = "8.0b2";
+      pname = "Maple-Mono";
+      version = "git";
 
-      src = pkgs.fetchFromGitHub {
-        owner = "subframe7536";
-        repo = "maple-font";
-        rev = "variable";
-        hash = "sha256-/KFRUVlK5KV+Bw6PbunSm2y1S2FDk5BxkIJ0osh4ACs=";
-      };
+      src = inputs.maple-font;
 
       nativeBuildInputs = with pkgs.python3Packages; [
         py7zr

@@ -70,6 +70,10 @@
       url = "github:Lyndeno/apple-fonts.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    maple-font = {
+      url = "github:subframe7536/maple-font/variable";
+      flake = false;
+    };
   };
 
   outputs = inputs: let
