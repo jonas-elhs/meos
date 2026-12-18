@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   fonts.fontconfig.enable = true;
 
   fonts.packages = with pkgs; [
@@ -30,5 +34,8 @@
     })
 
     material-symbols
+
+    inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-pro-variable
+    inputs.apple-fonts.packages.${pkgs.stdenv.hostPlatform.system}.sf-compact-variable
   ];
 }
